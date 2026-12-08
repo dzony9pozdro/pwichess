@@ -3,14 +3,16 @@ multiplayer chess in the browser (to be)
 
 
 to run:
+on first run:
+
 ```
 git clone https://github.com/dzony9pozdro/pwichess
-```
-on first run:
-```
+cd pwichess
+python -m venv .venv
 pip install fastapi 'uvicorn[standard]'
+source .venv/bin/activate
 ```
-every next time when cloning repo from scratch:
+every next time
 ```
 cd pwichess
 python -m venv .venv
