@@ -3,19 +3,25 @@ multiplayer chess in the browser (to be)
 
 
 to run:
+```
 git clone https://github.com/dzony9pozdro/pwichess
+```
+on first run:
+```
+pip install fastapi 'uvicorn[standard]'
+```
+every next time when cloning repo from scratch:
 ```
 cd pwichess
 python -m venv .venv
 source .venv/bin/activate
-pip install fastapi 'uvicorn[standard]'
+
 
 uvicorn pwichess_demo:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 if u get:
 ```
-
 ERROR:    [Errno 98] Address already in use
 ```
 
@@ -26,3 +32,5 @@ use any free port
 ```
 uvicorn pwichess_demo:app --host 0.0.0.0 --port 8000 --reload
 ```
+
+test: open 2 browser windows, input the same code in both, join, press the button, if "balls" appears in the other window everything is working fine. 
