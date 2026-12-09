@@ -1,38 +1,97 @@
-# pwichess v.0
-multiplayer chess in the browser (to be)
+# pwichess
 
+A web-based multiplayer chess platform developed as a university team project.
 
-to run:
-on first run:
+## Technology stack
 
-```
-git clone https://github.com/dzony9pozdro/pwichess
-cd pwichess
-python -m venv .venv
-pip install fastapi 'uvicorn[standard]'
-source .venv/bin/activate
-```
-every next time
-```
-cd pwichess
-python -m venv .venv
-source .venv/bin/activate
+- **Backend:** Python, FastAPI, Uvicorn
+- **Chess logic:** python-chess
+- **Frontend:** HTML, CSS, JavaScript
+- **Client-side chess logic:** chess.js
+- **Communication:** REST API, WebSockets
+- **Database:** SQLite
 
+## Development requirements
 
-uvicorn pwichess_demo:app --host 0.0.0.0 --port 8000 --reload
-```
+- Linux, macOS or Windows with WSL2
+- Python 3.14
+- Git
+- GNU Make
 
-if u get:
-```
-ERROR:    [Errno 98] Address already in use
-```
+Native Windows development is not officially supported.
 
-use any free port
-(8001 should usually be free)
+## Getting started
 
+Clone the repository and enter the project directory.
 
-```
-uvicorn pwichess_demo:app --host 0.0.0.0 --port 8000 --reload
+Create the virtual environment and install dependencies:
+
+```sh
+make setup
 ```
 
-test: open 2 browser windows, input the same code in both, join, press the button, if "balls" appears in the other window everything is working fine. 
+Start the development server:
+
+```sh
+make run
+```
+
+The application is available at:
+
+- Server: http://localhost:8000
+- API documentation: http://localhost:8000/docs
+
+All commands should be executed from the repository root.
+
+## Project structure
+
+```text
+pwichess/
+├── backend/          # Backend application
+├── frontend/         # Client-side application
+├── tests/            # Automated tests
+├── requirements.txt  # Python dependencies
+├── Makefile          # Development commands
+└── README.md
+```
+
+## Dependency management
+
+Python dependencies are installed in the local `.venv` virtual environment. Manual activation is not required when using Make.
+
+After installing a new dependency, update `requirements.txt`:
+
+```sh
+.venv/bin/python -m pip freeze > requirements.txt
+```
+
+Commit the updated dependency file alongside the relevant changes.
+
+Do not commit virtual environments, generated files, local databases or credentials.
+
+## Architecture
+
+The backend is authoritative for game state, move validation, clocks and game results. The frontend is responsible for rendering the board, handling user input and communicating with the server.
+
+REST endpoints handle standard requests, while WebSockets will be used for real-time gameplay.
+
+## Contributing
+
+- Create a separate branch for each feature.
+- Use descriptive commit messages.
+- Submit changes through pull requests.
+- Do not push untested changes directly to `main`.
+- Discuss changes to shared interfaces before implementing them.
+
+## Project goals
+
+### mvp:
+- [ ] Interactive chessboard
+- [ ] Legal move validation
+- [ ] Real-time multiplayer via lobby code
+- [ ] Game clocks
+### if enough time is left:
+- [ ] Matchmaking
+- [ ] Player ratings
+- [ ] Persistent game history
+- [ ] User authentication
