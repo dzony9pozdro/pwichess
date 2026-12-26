@@ -1,97 +1,133 @@
 # pwichess
 
-A web-based multiplayer chess platform developed as a university team project.
+A multiplayer web-based chess platform built with FastAPI, JavaScript and SQLite.
 
-## Technology stack
+## Installation
 
-- **Backend:** Python, FastAPI, Uvicorn
-- **Chess logic:** python-chess
-- **Frontend:** HTML, CSS, JavaScript
-- **Client-side chess logic:** chess.js
-- **Communication:** REST API, WebSockets
-- **Database:** SQLite
+### Ubuntu
 
-## Development requirements
+Open a terminal and run:
 
-- Linux, macOS or Windows with WSL2
-- Python 3.14
-- Git
-- GNU Make
+```sh
+sudo apt update
+sudo apt install git docker.io docker-compose-v2
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"
+```
 
-Native Windows development is not officially supported.
+Log out and log back in.
 
-## Getting started
+Verify the installation:
 
-Clone the repository and enter the project directory.
+```sh
+docker run --rm hello-world
+docker compose version
+```
 
-Create the virtual environment and install dependencies:
+### Windows 11
+
+1. Open PowerShell as administrator.
+2. Run:
+
+```powershell
+wsl --install
+```
+
+3. Restart your computer.
+4. Open Ubuntu from the Start menu and complete its initial setup.
+5. Download and install [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+6. Open Docker Desktop.
+7. In Settings → General, enable the WSL 2 based engine.
+8. In Settings → Resources → WSL Integration, enable Ubuntu.
+9. Open the Ubuntu terminal and run:
+
+```sh
+sudo apt update
+sudo apt install git
+docker run --rm hello-world
+docker compose version
+```
+
+Use the Ubuntu terminal for all subsequent commands. Keep Docker Desktop running.
+
+### Arch Linux
+
+```sh
+sudo pacman -S git docker docker-compose docker-buildx
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"
+```
+
+Log out and log back in.
+
+## Running the project
+
+```sh
+git clone https://github.com/dzony9pozdro/pwichess.git
+cd pwichess
+docker compose up --build
+```
+
+- Application: http://localhost:8000
+- API documentation: http://localhost:8000/docs
+
+Source code changes are picked up automatically.
+
+To stop the application:
+
+```sh
+docker compose down
+```
+
+Rebuild after changing dependencies:
+
+```sh
+docker compose up --build
+```
+
+Do not use `docker compose down -v` unless you intend to delete the database volume.
+
+## Running without Docker
+
+Requires Python 3.14 and GNU Make.
 
 ```sh
 make setup
-```
-
-Start the development server:
-
-```sh
 make run
 ```
-
-The application is available at:
-
-- Server: http://localhost:8000
-- API documentation: http://localhost:8000/docs
-
-All commands should be executed from the repository root.
 
 ## Project structure
 
 ```text
-pwichess/
-├── backend/          # Backend application
-├── frontend/         # Client-side application
-├── tests/            # Automated tests
-├── requirements.txt  # Python dependencies
-├── Makefile          # Development commands
-└── README.md
+backend/          Backend application
+frontend/         Frontend application
+tests/            Automated tests
+Dockerfile        Container image configuration
+compose.yaml      Container runtime configuration
+requirements.txt Python dependencies
+Makefile          Native development commands
 ```
-
-## Dependency management
-
-Python dependencies are installed in the local `.venv` virtual environment. Manual activation is not required when using Make.
-
-After installing a new dependency, update `requirements.txt`:
-
-```sh
-.venv/bin/python -m pip freeze > requirements.txt
-```
-
-Commit the updated dependency file alongside the relevant changes.
-
-Do not commit virtual environments, generated files, local databases or credentials.
-
-## Architecture
-
-The backend is authoritative for game state, move validation, clocks and game results. The frontend is responsible for rendering the board, handling user input and communicating with the server.
-
-REST endpoints handle standard requests, while WebSockets will be used for real-time gameplay.
 
 ## Contributing
 
-- Create a separate branch for each feature.
-- Use descriptive commit messages.
-- Submit changes through pull requests.
-- Do not push untested changes directly to `main`.
-- Discuss changes to shared interfaces before implementing them.
+Create a feature branch:
 
-## Project goals
+```sh
+git switch main
+git pull
+git switch -c feat/feature-name
+```
 
-### mvp:
-- [ ] Interactive chessboard
-- [ ] Legal move validation
-- [ ] Real-time multiplayer via lobby code
-- [ ] Game clocks
-### if enough time is left:
-- [ ] Matchmaking
-- [ ] Player ratings
-- [ ] Persistent game history
-- [ ] User authentication
+Use Conventional Commits:
+
+```text
+feat: implement user registration
+fix: reject illegal moves
+docs: update installation instructions
+```
+
+Push your branch and open a pull request on GitHub. Do not push directly to main.
+
+Do not commit virtual environments, credentials, local databases or generated files.
+
+Report blockers early.
