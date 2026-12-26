@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Moje szachy</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+
+
+</head>
+
+<body>
+    <h1>Moja gra</h1>
+
+    <div id="board" style="width: 400px;"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+
+    <script type="module" src="./app.js"></script>
+
+    <p id="status">Ruch białych</p>
+
+    <button id="newGame">Nowa Gra</button>
+
+    <button id="undoMove">Cofnij ruch</button>
+
+    <h1>Historia ruchów</h1>
+
+    <div id="moveHistory"></div>
+
+
+
+</body>
+</html>
