@@ -1,0 +1,6 @@
+na razie dodano lobby
+do testowania we frontend(folderze) użyj 
+python -m http.server 8080
+i wejdź na przeglądarce do 
+http://localhost:8080/lobby.html
+możesz otworzyć po prostu plik .html ale szachownica nie będzie działać

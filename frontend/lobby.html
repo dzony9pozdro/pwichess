@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pwichess — Lobby</title>
+    <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+    <header class="topbar">
+        <img class="logo" src="pwichess.png" alt="Pwichess">
+    </header>
+
+    <main class="lobby">
+        <div class="center-area">
+            <section class="lobby-box">
+                <div class="username-box">
+                    <input type="text" id="username" placeholder="Twoja nazwa gracza" maxlength="20">
+                </div>
+
+                <div id="menu">
+                    <button class="btn btn-primary btn-big" id="random-game">Rozpocznij Partię</button>
+                    <div class="button-row">
+                        <button class="btn btn-secondary" id="join-game">Dołącz do gry</button>
+                        <button class="btn btn-secondary" id="create-game">Utwórz grę</button>
+                    </div>
+                </div>
+
+                <div class="waiting hidden" id="waiting">
+                    <p class="waiting-text"><span id="waiting-player"></span> vs <span class="dots">...</span></p>
+                    <button class="btn btn-secondary" id="cancel-waiting">Anuluj</button>
+                </div>
+
+                <p class="msg" id="lobby-msg"></p>
+            </section>
+        </div>
+
+        <section class="game-list-section" id="game-list-section">
+            <h2>Otwarte gry ▼</h2>
+            <div class="game-list" id="game-list">
+                <div class="game-list-inner">
+                    <div class="sheet-header">
+                        <h2>Otwarte gry</h2>
+                        <div class="sheet-actions">
+                            <button class="btn btn-test" id="add-test-game" title="Tylko do testów — dodaje przykładową grę">＋ Dodaj grę testową</button>
+                            <button class="btn btn-test" id="close-games">✕ Zamknij</button>
+                        </div>
+                    </div>
+                    <div class="game-list-cards" id="game-list-cards"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="lobby.js"></script>
+</body>
+</html>
